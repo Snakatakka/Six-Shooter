@@ -1,5 +1,6 @@
 Gun = {nil, nil, nil, nil, nil, nil}
 Instance = nil
+Indexer = 1
 
 function Gun:new() -- This uses a singleton design pattern for reasons
     if Instance == nil then
@@ -12,22 +13,37 @@ function Gun:new() -- This uses a singleton design pattern for reasons
     return Instance
 end
 
-function Gun:fire(chamber)
-    if self[chamber] ~= nil then
-        print(self[chamber])
+function Gun:fire()
+    if self[Indexer] ~= nil then
+        print(self[Indexer])
+    else
+        print("nil")
     end
-    self[chamber] = nil
+    self[Indexer] = nil
 end
 
-function Gun:load(chamber, value)
-    self[chamber] = value
+function Gun:load(value)
+    self[Indexer] = value
 end
 
-function Gun:eval(chamber)
-    if self[chamber] then
+function Gun:eval()
+    if self[Indexer] then
         return true
     end
 
     return false
 end
 
+function Gun:index()
+    Indexer = Indexer + 1
+    if Indexer >= 7 then
+        Indexer = 1
+    end
+end
+
+function Gun:fan()
+    for i=1,6 do
+        self:fire()
+        self:index()
+    end
+end
