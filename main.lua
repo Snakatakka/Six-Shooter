@@ -1,3 +1,5 @@
+-- Class Definitions
+
 Gun = {nil, nil, nil, nil, nil, nil}
 Instance = nil
 Indexer = 1
@@ -16,10 +18,13 @@ end
 function Gun:fire()
     if self[Indexer] ~= nil then
         print(self[Indexer])
-    else
-        print("nil")
     end
     self[Indexer] = nil
+end
+
+function Gun:insert()
+    local v = io.read()
+    self:load(v)
 end
 
 function Gun:load(value)
@@ -47,3 +52,5 @@ function Gun:fan()
         self:index()
     end
 end
+
+---
