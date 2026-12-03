@@ -16,4 +16,26 @@ function Parser:parse(filename)
     return lines
 end
 
+function Parser:read_block(str)
+    return self:Split(str, "\"")
+end
+
+function Parser:starts_with(str, start)
+    return string.sub(str, 1, #start) == start
+end
+
+function Parser:ends_with(str, start)
+    return string.sub(str, -#start) == start
+end
+
+function Parser:Split(str, delimiter) -- I shamelessly stole this code #THANKYOUOPENSOURCE
+    local return_table = {}
+    for k, v in string.gmatch(str, "([^" .. delimiter .. "]+)") 
+    do
+        return_table[#return_table+1] = k
+    end
+    return return_table
+end
+
+
 return Parser

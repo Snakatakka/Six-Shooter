@@ -37,6 +37,10 @@ function Gun:eval()
     return false
 end
 
+function Gun:empty()
+    self[Indexer] = nil
+end
+
 function Gun:index()
     Indexer = Indexer + 1
     if Indexer >= 7 then
